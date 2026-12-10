@@ -70,6 +70,22 @@ footer b{font-family:"Shippori Mincho",serif;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.sun,.rv{animation:none;transition:none;opacity:1}.tl p{transition:none}canvas#sak{display:none}}
 @media (max-width:640px){.sun{right:-10vw;top:6%}.hero{padding-bottom:9rem}}
 .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.tabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.4rem 1rem;font:inherit;cursor:pointer}.tabs button[aria-selected=true]{background:var(--b);color:var(--bg);border-color:var(--b);box-shadow:0 0 14px color-mix(in srgb,var(--b) 50%,transparent)}.panel{padding:1.6rem}.panel h3{font-size:1.6rem}.panel h3 small{font:400 1rem "Exo 2",sans-serif;color:var(--a);margin-left:.5rem}.panel ul{margin:.8rem 0 0;padding-left:1.2rem;color:var(--mute)}.panel p{max-width:46rem}
+#au{margin-left:0;border-color:var(--b);color:var(--b)}
+dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--b);border-radius:8px;padding:1.6rem;width:min(92vw,380px);box-shadow:0 0 40px color-mix(in srgb,var(--b) 35%,transparent)}
+dialog::backdrop{background:rgba(5,3,20,.72)}
+dialog h3{font-size:1.5rem;margin-bottom:.3rem}
+dialog p{margin:0 0 1rem;color:var(--mute);font-size:.95rem}
+.seg{display:flex;gap:.4rem;margin-bottom:1rem}
+.seg button{flex:1;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.45rem;font:inherit;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--b);color:var(--bg);border-color:var(--b)}
+dialog label{display:block;font-size:.9rem;margin-bottom:.8rem}
+dialog input{display:block;width:100%;margin-top:.25rem;padding:.6rem .7rem;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+dialog input:focus-visible{outline:2px solid var(--b);outline-offset:1px}
+.go{width:100%;padding:.7rem;font:inherit;font-weight:600;background:var(--a);color:#fff;border:0;border-radius:6px;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+#amsg{min-height:1.4rem;margin:.8rem 0 0;font-size:.92rem}
+#amsg.err{color:var(--a)}#amsg.ok{color:var(--b)}
+.x{float:right;background:none;border:0;color:var(--mute);font-size:1.4rem;cursor:pointer;line-height:1}
 </style>
 </head>
 <body>
@@ -77,6 +93,7 @@ footer b{font-family:"Shippori Mincho",serif;color:var(--ink)}
 <nav>
 <a href="#top">日本</a><a href="#history">История</a><a href="#regions">Регионы</a><a href="#culture">Культура</a><a href="#faith">Верования</a><a href="#lang">Язык</a><a href="#arts">Искусство</a><a href="#food">Кухня</a><a href="#anime">Аниме</a><a href="#future">Технологии</a>
 <button id="th" type="button" aria-label="Сменить неоновую тему">Сменить неон</button>
+<button id="au" type="button">Войти</button>
 </nav>
 
 <header class="hero" id="top">
@@ -213,6 +230,51 @@ footer b{font-family:"Shippori Mincho",serif;color:var(--ink)}
 
 <footer><b>日本</b><br>Сайт сделан с любовью к стране восходящего солнца.</footer>
 
+<dialog id="dlg" aria-labelledby="dt">
+<button class="x" type="button" id="dx" aria-label="Закрыть">×</button>
+<h3 id="dt">Добро пожаловать</h3>
+<p>Создайте аккаунт или войдите, чтобы стать участником клуба любителей Японии.</p>
+<div class="seg"><button type="button" id="mup" aria-selected="true">Регистрация</button><button type="button" id="min" aria-selected="false">Вход</button></div>
+<form id="af" novalidate>
+<label>Электронная почта<input id="em" type="email" autocomplete="email" required></label>
+<label>Пароль (не короче 8 символов)<input id="pw" type="password" autocomplete="new-password" minlength="8" required></label>
+<button class="go" id="go" type="submit">Зарегистрироваться</button>
+<p id="amsg" role="status"></p>
+</form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SB_URL="https://iucgtcebwnchdficbsoj.supabase.co/rest/v1/",SB_KEY="sb_publishable_CjavWmUj1ulIkj1GhY86_w_lfpRwlRY";
+const sb=(window.supabase&&!SB_URL.startsWith("ВСТАВЬТЕ"))?window.supabase.createClient(SB_URL,SB_KEY):null;
+const dlg=document.getElementById("dlg"),au=document.getElementById("au"),af=document.getElementById("af"),am=document.getElementById("amsg"),go=document.getElementById("go");
+let up=true,user=null;
+function mode(u){up=u;document.getElementById("mup").setAttribute("aria-selected",u);document.getElementById("min").setAttribute("aria-selected",!u);go.textContent=u?"Зарегистрироваться":"Войти";document.getElementById("pw").autocomplete=u?"new-password":"current-password";say("")}
+function say(t,c){am.textContent=t;am.className=c||""}
+function paint(){au.textContent=user?"Выйти ("+user.email+")":"Войти"}
+au.onclick=async()=>{if(user&&sb){await sb.auth.signOut();return}mode(true);dlg.showModal()};
+document.getElementById("dx").onclick=()=>dlg.close();
+document.getElementById("mup").onclick=()=>mode(true);
+document.getElementById("min").onclick=()=>mode(false);
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+af.onsubmit=async e=>{e.preventDefault();
+const em=af.em.value.trim(),pw=af.pw.value;
+if(!/^\S+@\S+\.\S+$/.test(em))return say("Проверьте адрес почты.","err");
+if(pw.length<8)return say("Пароль должен быть не короче 8 символов.","err");
+if(!sb)return say("Регистрация ещё не подключена: владелец сайта должен вставить ключи Supabase в файл.","err");
+go.disabled=true;say("Подождите…");
+try{
+if(up){const {data,error}=await sb.auth.signUp({email:em,password:pw});
+if(error)throw error;
+if(data.session){say("Готово, вы зарегистрированы!","ok");setTimeout(()=>dlg.close(),1200)}
+else say("Мы отправили письмо со ссылкой. Подтвердите почту и затем войдите.","ok")}
+else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
+if(error)throw error;say("Вы вошли.","ok");setTimeout(()=>dlg.close(),900)}
+}catch(err){const m=String(err.message||err);
+say(/already|registered/i.test(m)?"Эта почта уже зарегистрирована. Перейдите на вкладку «Вход».":/invalid login/i.test(m)?"Неверная почта или пароль.":/confirm/i.test(m)?"Сначала подтвердите почту по ссылке из письма.":"Не получилось: "+m,"err")}
+go.disabled=false};
+if(sb){sb.auth.getSession().then(({data})=>{user=data.session?data.session.user:null;paint()});
+sb.auth.onAuthStateChange((_e,ses)=>{user=ses?ses.user:null;paint()})}
+</script>
 <script>
 const root=document.documentElement,themes=[["#ff3d9a","#2de2ff"],["#b26bff","#5affb0"],["#ff9a3d","#3da8ff"]];let ti=0;
 document.getElementById("th").onclick=()=>{ti=(ti+1)%themes.length;root.style.setProperty("--a",themes[ti][0]);root.style.setProperty("--b",themes[ti][1])};
