@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日本 — Япония: из прошлого в будущее</title>
+<meta name="claude:search" content="Футуристичный сайт о Японии: неоновый Токио, история от эпохи Дзёмон до наших дней, традиционная культура, аниме и технологии. Прокручиваемая страница с таймлайном, карточками и сменой неоновой темы. Похожа на киберпанк-путеводитель по стране.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Exo+2:wght@300;400;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0d0a26;--bg2:#171244;--ink:#f1ecff;--mute:#a9a1d6;--a:#ff3d9a;--b:#2de2ff;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f2ff;--bg2:#e6defa;--ink:#1a1440;--mute:#5a5388;--a:#d4167a;--b:#0a8fb0;--card:rgba(26,20,64,.06);--line:rgba(26,20,64,.18)}}
+:root[data-theme="light"]{--bg:#f6f2ff;--bg2:#e6defa;--ink:#1a1440;--mute:#5a5388;--a:#d4167a;--b:#0a8fb0;--card:rgba(26,20,64,.06);--line:rgba(26,20,64,.18)}
+:root[data-theme="dark"]{--bg:#0d0a26;--bg2:#171244;--ink:#f1ecff;--mute:#a9a1d6;--a:#ff3d9a;--b:#2de2ff;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 "Exo 2",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--b)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:1.2rem;align-items:center;padding:.7rem 1.2rem;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a:hover,nav a:focus-visible{color:var(--a)}
+nav button{margin-left:auto;background:none;border:1px solid var(--a);color:var(--a);border-radius:99px;padding:.3rem .9rem;font:inherit;cursor:pointer}
+.hero{position:relative;min-height:92vh;display:grid;align-content:center;padding:4rem 6vw 12rem;overflow:hidden;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 70%,color-mix(in srgb,var(--a) 35%,var(--bg2)) 100%)}
+.sun{position:absolute;right:8vw;top:12%;width:min(38vw,380px);aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,var(--b),var(--a));box-shadow:0 0 90px var(--a);-webkit-mask:repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 16px);mask:repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 16px);mask-size:100% 100%;opacity:.9;animation:rise 2.2s ease-out both}
+@keyframes rise{from{transform:translateY(40%);opacity:0}}
+.kanji{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(6rem,24vw,17rem);letter-spacing:.04em;line-height:.9;position:relative;text-shadow:0 0 28px var(--a),0 0 2px var(--ink)}
+.hero h1{font-size:clamp(1.6rem,4vw,2.6rem);margin-top:1rem;position:relative}
+.hero p{max-width:34rem;color:var(--mute);position:relative}
+.cta{display:inline-block;margin-top:1rem;padding:.7rem 1.5rem;border:1px solid var(--b);color:var(--b);text-decoration:none;border-radius:4px;box-shadow:0 0 18px color-mix(in srgb,var(--b) 40%,transparent);position:relative}
+.cta:hover,.cta:focus-visible{background:var(--b);color:var(--bg)}
+.city{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block}
+canvas#sak{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+section{padding:5rem 6vw;max-width:1180px;margin:0 auto}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:.6rem}
+h2 span{color:var(--a);font-weight:600}
+.lead{color:var(--mute);max-width:42rem;margin:0 0 2rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.stats div{background:var(--bg);padding:1.4rem}
+.stats b{display:block;font:800 2rem "Shippori Mincho",serif;color:var(--b)}
+.stats small{color:var(--mute)}
+.tl{position:relative;margin:0;padding:0 0 0 1.6rem;list-style:none;border-left:2px solid var(--a);box-shadow:-6px 0 18px -10px var(--a)}
+.tl li{position:relative;padding:0 0 1.8rem 1rem;cursor:pointer}
+.tl li::before{content:"";position:absolute;left:-2.15rem;top:.45rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--bg);border:2px solid var(--b)}
+.tl li.open::before,.tl li:hover::before{background:var(--b);box-shadow:0 0 12px var(--b)}
+.tl h3{font-size:1.25rem}.tl h3 em{font:600 .95rem "Exo 2",sans-serif;font-style:normal;color:var(--a);margin-right:.6rem}
+.tl p{margin:.3rem 0 0;color:var(--mute);max-height:0;overflow:hidden;transition:max-height .4s}
+.tl li.open p{max-height:12rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.4rem;position:relative;overflow:hidden;transition:border-color .2s}
+.card:hover{border-color:var(--b)}
+.card .k{font:800 3rem/1 "Shippori Mincho",serif;color:var(--a);opacity:.85}
+.card h3{font-size:1.2rem;margin:.5rem 0 .3rem}
+.card p{margin:0;color:var(--mute);font-size:.97rem}
+.anime{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.poster{aspect-ratio:3/4;border-radius:6px;padding:1.2rem;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;border:1px solid var(--line)}
+.poster::before{content:"";position:absolute;inset:0;background:var(--g);opacity:.9}
+.poster::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 4px)}
+.poster>*{position:relative;z-index:1;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.poster b{font:800 1.5rem "Shippori Mincho",serif}
+.poster span{font-size:.9rem}
+.poster i{position:absolute;z-index:1;top:.6rem;right:1rem;font:800 4.5rem/1 "Shippori Mincho",serif;color:rgba(255,255,255,.28);font-style:normal;text-shadow:none}
+.future{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.future .card{border-left:3px solid var(--b)}
+.future h3 span{color:var(--b)}
+footer{text-align:center;padding:3rem 1rem 4rem;color:var(--mute);border-top:1px solid var(--line)}
+footer b{font-family:"Shippori Mincho",serif;color:var(--ink)}
+.rv{opacity:0;transition:opacity 1s}.rv.in{opacity:1}
+@media (prefers-reduced-motion:reduce){.sun,.rv{animation:none;transition:none;opacity:1}.tl p{transition:none}canvas#sak{display:none}}
+@media (max-width:640px){.sun{right:-10vw;top:6%}.hero{padding-bottom:9rem}}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.tabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.4rem 1rem;font:inherit;cursor:pointer}.tabs button[aria-selected=true]{background:var(--b);color:var(--bg);border-color:var(--b);box-shadow:0 0 14px color-mix(in srgb,var(--b) 50%,transparent)}.panel{padding:1.6rem}.panel h3{font-size:1.6rem}.panel h3 small{font:400 1rem "Exo 2",sans-serif;color:var(--a);margin-left:.5rem}.panel ul{margin:.8rem 0 0;padding-left:1.2rem;color:var(--mute)}.panel p{max-width:46rem}
+</style>
+</head>
+<body>
+<canvas id="sak" aria-hidden="true"></canvas>
+<nav>
+<a href="#top">日本</a><a href="#history">История</a><a href="#regions">Регионы</a><a href="#culture">Культура</a><a href="#faith">Верования</a><a href="#lang">Язык</a><a href="#arts">Искусство</a><a href="#food">Кухня</a><a href="#anime">Аниме</a><a href="#future">Технологии</a>
+<button id="th" type="button" aria-label="Сменить неоновую тему">Сменить неон</button>
+</nav>
+
+<header class="hero" id="top">
+<div class="sun" aria-hidden="true"></div>
+<div class="kanji" aria-hidden="true">日本</div>
+<h1>Япония: страна, где рассвет начинается раньше всех</h1>
+<p>Храмы с тысячелетней историей стоят рядом с неоновыми небоскрёбами, а чайная церемония соседствует с поездами, которые не опаздывают.</p>
+<a class="cta" href="#history">Начать путешествие</a>
+<svg class="city" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1450"/><stop offset="1" stop-color="#0a0720"/></linearGradient></defs>
+<path fill="url(#g1)" d="M0 220V150h40v-30h30v40h30V90h40v70h30v-50h50v60h30V70h35v90h40v-40h40v50h30V100h45v60h40v-80h30v80h35v-30h50v40h30V60h38v110h40v-60h40v50h30v-40h45v70h40V95h35v65h40v-45h50v55h30v-70h40v80h35v-30h50v40h30V105h40v60h45v55z"/>
+<g fill="#2de2ff"><rect x="105" y="105" width="6" height="4"/><rect x="215" y="85" width="6" height="4"/><rect x="480" y="95" width="6" height="4"/><rect x="760" y="75" width="6" height="4"/><rect x="965" y="120" width="6" height="4"/></g>
+<g fill="#ff3d9a"><rect x="140" y="130" width="6" height="4"/><rect x="400" y="115" width="6" height="4"/><rect x="620" y="110" width="6" height="4"/><rect x="880" y="95" width="6" height="4"/><rect x="1090" y="130" width="6" height="4"/></g>
+<g stroke="#ff3d9a" stroke-width="5" fill="none"><path d="M70 200h60M85 200V170M115 200V170M60 170h80M72 155h56"/></g>
+</svg>
+</header>
+
+<section class="rv">
+<h2>Страна <span>в цифрах</span></h2>
+<p class="lead">Архипелаг вытянулся с севера на юг почти на три тысячи километров, от снежного Хоккайдо до тропической Окинавы.</p>
+<div class="stats">
+<div><b>6852</b><small>острова в составе страны</small></div>
+<div><b>≈125 млн</b><small>жителей</small></div>
+<div><b>3776 м</b><small>высота горы Фудзи</small></div>
+<div><b>≈37 млн</b><small>в агломерации Токио</small></div>
+</div>
+</section>
+
+<section id="history" class="rv">
+<h2>Тысячи лет <span>истории</span></h2>
+<p class="lead">Нажмите на эпоху, чтобы раскрыть подробности.</p>
+<ol class="tl">
+<li><h3><em>ок. 14 000 до н. э.</em>Эпоха Дзёмон</h3><p>Охотники и собиратели создают одну из древнейших в мире керамик со шнуровым орнаментом.</p></li>
+<li><h3><em>710–794</em>Нара</h3><p>Первая постоянная столица. Из Китая приходят буддизм, письменность и государственное устройство.</p></li>
+<li><h3><em>794–1185</em>Хэйан</h3><p>Расцвет придворной культуры в Киото: поэзия, каллиграфия и «Повесть о Гэндзи» Мурасаки Сикибу.</p></li>
+<li><h3><em>1185–1603</em>Эпоха самураев</h3><p>Власть переходит к воинам. Сёгунат Минамото в Камакуре открывает семь веков правления военного сословия.</p></li>
+<li><h3><em>1603–1868</em>Эдо</h3><p>Сёгуны Токугава объединяют страну и почти закрывают её для иностранцев. Растут города, процветают кабуки и гравюры укиё-э.</p></li>
+<li><h3><em>1868</em>Реставрация Мэйдзи</h3><p>Император возвращает власть, самураев сменяет современная армия, а страна стремительно осваивает железные дороги и промышленность.</p></li>
+<li><h3><em>1945–1964</em>Возрождение</h3><p>После войны экономика выросла в одну из крупнейших. В 1964 году прошли Олимпиада в Токио и запуск первого скоростного поезда синкансэн.</p></li>
+</ol>
+</section>
+
+<section id="regions" class="rv">
+<h2>Карта <span>регионов</span></h2>
+<p class="lead">У каждого края свой характер, диалект и кухня. Выберите регион.</p>
+<div class="tabs" id="tabs"></div>
+<div class="panel card" id="panel" aria-live="polite"></div>
+</section>
+
+<section id="culture" class="rv">
+<h2>Культура <span>и традиции</span></h2>
+<p class="lead">Эстетика простоты, внимания к мелочам и уважения к природе пронизывает всё: от еды до архитектуры.</p>
+<div class="grid">
+<div class="card"><div class="k">茶</div><h3>Тядо, путь чая</h3><p>Церемония, где важен каждый жест. Её философия — гармония, уважение, чистота и покой.</p></div>
+<div class="card"><div class="k">桜</div><h3>Ханами</h3><p>Весной японцы собираются под цветущей сакурой. Цветение длится считаные дни, поэтому его так ценят.</p></div>
+<div class="card"><div class="k">侍</div><h3>Самураи и бусидо</h3><p>Кодекс воина о верности, чести и самодисциплине повлиял на японскую этику и боевые искусства.</p></div>
+<div class="card"><div class="k">花</div><h3>Икэбана и сад камней</h3><p>Искусство пустоты и асимметрии: несколько веток или камней способны рассказать целую историю.</p></div>
+<div class="card"><div class="k">祭</div><h3>Мацури</h3><p>Праздники с паланкинами, барабанами и фонарями. Самые известные проходят в Киото и Осаке.</p></div>
+<div class="card"><div class="k">食</div><h3>Васёку</h3><p>Традиционная японская кухня внесена в список нематериального наследия ЮНЕСКО: рис, рыба, сезонные продукты и умами.</p></div>
+</div>
+</section>
+
+<section id="faith" class="rv">
+<h2>Синто, буддизм <span>и дух места</span></h2>
+<p class="lead">Большинство японцев спокойно сочетают обе традиции: рождение и Новый год отмечают в синтоистском святилище, а похороны чаще проходят по буддийскому обряду.</p>
+<div class="grid">
+<div class="card"><div class="k">神</div><h3>Ками и синто</h3><p>Ками — духи гор, рек, деревьев и предков. Синто не имеет единой священной книги: главное в нём чистота, ритуал и почитание места.</p></div>
+<div class="card"><div class="k">門</div><h3>Тории</h3><p>Ворота обозначают границу между обычным миром и пространством ками. Знаменитые алые ворота стоят на воде у острова Миядзима и тысячами тянутся по склону в Фусими Инари.</p></div>
+<div class="card"><div class="k">伊</div><h3>Исэ-дзингу</h3><p>Главное святилище богини солнца Аматэрасу. Его построек каждые 20 лет перестраивают заново, и мастерство передаётся от поколения к поколению.</p></div>
+<div class="card"><div class="k">禅</div><h3>Дзэн</h3><p>Пришёл из Китая в XII веке. Медитация, каменные сады и чайная церемония сформировали японское представление о красоте и сосредоточенности.</p></div>
+<div class="card"><div class="k">寂</div><h3>Ваби-саби</h3><p>Эстетика несовершенства и недолговечности: трещина на чаше, старое дерево, мох. Красота здесь рождается из времени.</p></div>
+<div class="card"><div class="k">妖</div><h3>Ёкаи</h3><p>Лисы-кицунэ, водяные каппа, тануки-оборотни. Фольклорные существа питают и древние сказания, и современное аниме.</p></div>
+</div>
+</section>
+
+<section id="lang" class="rv">
+<h2>Язык <span>и письмо</span></h2>
+<p class="lead">Японский сочетает сразу три системы письма, и часто все они встречаются в одном предложении.</p>
+<div class="grid">
+<div class="card"><div class="k">漢</div><h3>Кандзи</h3><p>Китайские иероглифы пришли в Японию около V века. Для повседневной жизни школа учит 2136 знаков списка дзёё.</p></div>
+<div class="card"><div class="k">あ</div><h3>Хирагана</h3><p>Плавная слоговая азбука родом из придворной каллиграфии Хэйан. Ей записывают окончания слов и грамматику.</p></div>
+<div class="card"><div class="k">ア</div><h3>Катакана</h3><p>Угловатая азбука для заимствований, названий и звукоподражаний: «кофе», «компьютер», «ВАХ!» в манге.</p></div>
+<div class="card"><div class="k">敬</div><h3>Кэйго</h3><p>Система вежливости: форма речи меняется в зависимости от того, с кем и о ком вы говорите. Её знание важно в бизнесе и службе.</p></div>
+<div class="card"><div class="k">木</div><h3>Слова без перевода</h3><p>Комореби — солнечный свет сквозь листву. Икигай — то, ради чего хочется вставать по утрам. Мономоно аварэ — светлая грусть от бренности вещей.</p></div>
+</div>
+</section>
+
+<section id="arts" class="rv">
+<h2>Искусство <span>и ремёсла</span></h2>
+<p class="lead">От придворного театра до гравюр, которые вдохновили европейских импрессионистов.</p>
+<div class="grid">
+<div class="card"><div class="k">浮</div><h3>Укиё-э</h3><p>Гравюры эпохи Эдо о «плывущем мире»: актёры, красавицы, пейзажи. «Большая волна в Канагаве» Хокусая (около 1831 г.) — одно из самых узнаваемых изображений в мире.</p></div>
+<div class="card"><div class="k">能</div><h3>Театр Но</h3><p>Один из старейших живых театров мира. Маски, медленные движения и флейта рассказывают истории о призраках и судьбе.</p></div>
+<div class="card"><div class="k">歌</div><h3>Кабуки</h3><p>Яркий театр эпохи Эдо с эффектным гримом, костюмами и вращающейся сценой. Все роли в нём исполняют мужчины.</p></div>
+<div class="card"><div class="k">金</div><h3>Кинцуги</h3><p>Разбитую керамику склеивают лаком с золотом, и шов становится украшением. Это японская философия принятия «шрамов».</p></div>
+<div class="card"><div class="k">紙</div><h3>Оригами и васи</h3><p>Складывание бумаги и традиционная бумага васи из волокон коузо. Её используют для ширм, фонарей и дверей-сёдзи.</p></div>
+<div class="card"><div class="k">刀</div><h3>Катана</h3><p>Клинок многослойной ковки считается вершиной кузнечного дела. Мастера до сих пор работают по старинной технологии.</p></div>
+</div>
+</section>
+
+<section id="food" class="rv">
+<h2>Вкус <span>Японии</span></h2>
+<p class="lead">Основа кухни — сезонность, свежесть продуктов и умами, «пятый вкус», который даёт бульон даси, соевый соус и мисо.</p>
+<div class="grid">
+<div class="card"><div class="k">寿</div><h3>Суси и сасими</h3><p>Суси появились как способ хранить рыбу в рисе. Нигири в современном виде сложились в Эдо как уличная еда.</p></div>
+<div class="card"><div class="k">麺</div><h3>Рамен, соба, удон</h3><p>Рамен пришёл из Китая и обзавёлся десятками региональных вариантов: от сытного мисо-рамена Саппоро до тонкоцу Фукуоки.</p></div>
+<div class="card"><div class="k">酒</div><h3>Нихонсю и идзакая</h3><p>Саке варят из риса и воды. Его пьют в идзакая, уютных тавернах с закусками после работы.</p></div>
+<div class="card"><div class="k">菓</div><h3>Вагаси</h3><p>Традиционные сладости из рисового теста и бобовой пасты анко подают к чаю. Форма и цвет зависят от сезона.</p></div>
+<div class="card"><div class="k">弁</div><h3>Бэнто и этикет</h3><p>Коробочки с обедом, где каждый кусочек уложен с любовью. За столом принято говорить «итадакимасу» до и «готисосама» после еды.</p></div>
+</div>
+</section>
+
+<section id="anime" class="rv">
+<h2>Аниме <span>и манга</span></h2>
+<p class="lead">Рисованные истории выросли из традиции гравюр и свитков и стали главным культурным экспортом страны.</p>
+<div class="anime">
+<div class="poster" style="--g:linear-gradient(160deg,#2de2ff,#5b2bd1 70%,#14083d)"><i>鉄</i><b>Могучий Атом</b><span>1963. Осаму Тэдзука создаёт первый телесериал, определивший язык аниме.</span></div>
+<div class="poster" style="--g:linear-gradient(160deg,#8ee06b,#1c8f6a 60%,#0a2f3a)"><i>森</i><b>Студия Гибли</b><span>Хаяо Миядзаки: «Мой сосед Тоторо», «Унесённые призраками», «Ходячий замок».</span></div>
+<div class="poster" style="--g:linear-gradient(160deg,#ff3d9a,#a1104f 55%,#1f0a2e)"><i>機</i><b>Акира и Евангелион</b><span>Киберпанк и меха, поднявшие вопросы о технологиях, человеке и будущем.</span></div>
+<div class="poster" style="--g:linear-gradient(160deg,#ffb347,#ff3d6a 55%,#2a1050)"><i>星</i><b>Твоё имя</b><span>Макото Синкай, 2016. Небо, комета и города в свете заката, ставшие эталоном нового аниме.</span></div>
+</div>
+</section>
+
+<section id="future" class="rv">
+<h2>Япония <span>будущего</span></h2>
+<p class="lead">Страна, которая первой показала миру скоростной поезд, и сегодня экспериментирует с робототехникой, электроникой и урбанистикой.</p>
+<div class="future">
+<div class="card"><h3><span>Синкансэн</span></h3><p>Скоростные поезда соединяют города с 1964 года. Среднее опоздание измеряется секундами.</p></div>
+<div class="card"><h3><span>Сибуя и Акихабара</span></h3><p>Неоновые кварталы с экранами до небес, игровыми залами и магазинами электроники.</p></div>
+<div class="card"><h3><span>Роботы</span></h3><p>От промышленных манипуляторов до компаньонов и помощников: Япония — одна из ведущих стран в робототехнике.</p></div>
+<div class="card"><h3><span>Токио Скайтри</span></h3><p>Телебашня высотой 634 м — одна из самых высоких в мире. Вечером её подсвечивают голубым и розовым.</p></div>
+</div>
+</section>
+
+<footer><b>日本</b><br>Сайт сделан с любовью к стране восходящего солнца.</footer>
+
+<script>
+const root=document.documentElement,themes=[["#ff3d9a","#2de2ff"],["#b26bff","#5affb0"],["#ff9a3d","#3da8ff"]];let ti=0;
+document.getElementById("th").onclick=()=>{ti=(ti+1)%themes.length;root.style.setProperty("--a",themes[ti][0]);root.style.setProperty("--b",themes[ti][1])};
+document.querySelectorAll(".tl li").forEach(li=>li.onclick=()=>li.classList.toggle("open"));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const R=[["Хоккайдо","北海道","Северный остров с суровыми зимами, лавандовыми полями и вулканами. Здесь живут коренные народы айны.",["Саппоро: снежный фестиваль и мисо-рамен","Национальный парк Сиретоко, объект всемирного наследия","Крупнейшие лыжные курорты страны"]],["Тохоку","東北","Страна гор, рисовых полей и летних фестивалей фонарей. Регион пережил землетрясение 2011 года и восстанавливается.",["Мацусима: сотни сосновых островков в заливе","Фестиваль нэбута в Аомори","Горячие источники и деревни в горах"]],["Канто","関東","Сердце страны: Токио — крупнейший мегаполис мира, сочетающий святилища и неон, а в пригородах доступны однодневные поездки.",["Сенсо-дзи: старейший храм Токио","Сибуя, Синдзюку, Акихабара","Никко: роскошные святилища сёгунов Токугава"]],["Кансай","関西","Историческое сердце Японии с древними столицами Киото и Нарой и шумной Осакой, где едят с удовольствием.",["Киото: тысячи храмов и район Гион с гейшами","Нара: добродушные олени и большой Будда в траммэнте Тодайдзи","Осака: такояки и уличная еда Дотонбори"]],["Сикоку","四国","Самый маленький из четырёх главных островов: тихие деревни, ущелья и традиция паломничества.",["Маршрут по 88 храмам паломников","Лианные мосты в долине Ия","Океанские виды и сурфинг"]],["Кюсю","九州","Тёплый юг с активными вулканами, онсэнами и долгой историей контактов с материком.",["Гора Асо с одной из крупнейших кальдер в мире","Нагасаки: город с европейским отпечатком","Фукуока и уличные павильоны ятатсу"]],["Окинава","沖縄","Тропические острова, где когда-то существовало королевство Рюкю со своей культурой и языком. Здесь родилось каратэ.",["Замок Сюри и традиционные дома с крышами сиса","Коралловые рифы и пляжи","Долгожители: остров славится долгой жизнью жителей"]]];
+const tb=document.getElementById("tabs"),pn=document.getElementById("panel");
+function show(i){[...tb.children].forEach((b,j)=>b.setAttribute("aria-selected",i==j));const r=R[i];pn.innerHTML="<h3>"+r[0]+"<small>"+r[1]+"</small></h3><p>"+r[2]+"</p><ul>"+r[3].map(t=>"<li>"+t+"</li>").join("")+"</ul>"}
+R.forEach((r,i)=>{const b=document.createElement("button");b.type="button";b.textContent=r[0];b.onclick=()=>show(i);tb.appendChild(b)});show(2);
+const c=document.getElementById("sak"),x=c.getContext("2d");let W,H,P=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
+for(let i=0;i<36;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:3+Math.random()*4,s:.4+Math.random()*.9,d:Math.random()*6.28});
+(function f(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,150,200,.75)";
+P.forEach(p=>{p.y+=p.s;p.d+=.015;p.x+=Math.sin(p.d)*.6+.3;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
+x.beginPath();x.ellipse(p.x,p.y,p.r,p.r*.6,p.d,0,6.28);x.fill()});requestAnimationFrame(f)})();
+</script>
+</body>
+</html>
