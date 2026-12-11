@@ -189,6 +189,80 @@ body[data-v=anime] .gi{border:3px solid #14121f;border-radius:4px;box-shadow:4px
 .sh{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.cl,.sh{animation:none}}
 @media (max-width:640px){.hero{padding-bottom:12rem}}
+section{isolation:isolate}
+section::before{content:attr(data-k);position:absolute;right:3vw;top:.5rem;z-index:-1;font:800 clamp(7rem,20vw,14rem)/1 var(--hf);opacity:.07;color:var(--ink);pointer-events:none}
+h2::after{content:"";display:block;width:70px;height:4px;margin-top:.7rem;border-radius:4px;background:linear-gradient(90deg,var(--a),var(--b))}
+.lead{font-size:1.12rem}
+.card{border-radius:14px;padding:1.5rem;transition:transform .25s,box-shadow .25s,border-color .2s}
+.grid .card:hover,.cg .card:hover,.future .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.22)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1rem}
+.rc{position:relative;overflow:hidden;min-height:180px;padding:1.3rem;border:0;border-radius:16px;color:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;font:inherit;transition:transform .25s,box-shadow .25s}
+.rc:hover,.rc:focus-visible{transform:translateY(-6px) scale(1.01);box-shadow:0 18px 36px rgba(0,0,0,.35)}
+.rc .rk{position:absolute;right:.6rem;top:-.6rem;font:800 5.5rem/1 var(--hf);font-style:normal;opacity:.28}
+.rc h3{font-size:1.6rem;text-shadow:0 2px 10px rgba(0,0,0,.35)}.rc span{font-size:.95rem;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.ahero{position:relative;overflow:hidden;padding:3rem 1.8rem;border-radius:18px;color:#fff;margin-bottom:1.5rem;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.ahero .ak{position:absolute;right:1rem;top:-1.2rem;font:800 9rem/1 var(--hf);opacity:.25}
+.ahero h3{font-size:clamp(2.2rem,7vw,3.6rem);text-shadow:0 2px 14px rgba(0,0,0,.35)}.ahero p{margin:.5rem 0 0;font-size:1.15rem;max-width:30rem;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.abody{max-width:46rem;margin:0 auto}
+.abody h4{font:700 1.5rem var(--hf);color:var(--a);margin:2rem 0 .5rem}
+.abody p{font-size:1.08rem;line-height:1.85;margin:.6rem 0}
+.abody h4+p::first-letter{float:left;font:800 3.4rem/1 var(--hf);color:var(--a);padding:.1rem .55rem 0 0}
+.abody li{margin:.5rem 0;line-height:1.7}
+.apg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;max-width:46rem;margin:2.2rem auto 0}
+.apg a{padding:.6rem 1.1rem;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink)}
+.apg a:hover,.apg a:focus-visible{border-color:var(--b);color:var(--b)}
+section{position:relative}
+body[data-v=history] #history{--ink:#2b1d10;--mute:#5b4630;--a:#a4262c;--b:#7a5c2e;--card:rgba(255,248,225,.6);--line:rgba(90,60,20,.35);color:var(--ink);max-width:980px;margin:2.5rem auto;padding:4.5rem clamp(1.2rem,7vw,4.5rem);border-radius:4px;
+background:linear-gradient(#4a2e14,#9a6a35 50%,#4a2e14) top/100% 22px no-repeat,linear-gradient(#4a2e14,#9a6a35 50%,#4a2e14) bottom/100% 22px no-repeat,radial-gradient(ellipse at 15% 20%,rgba(150,100,40,.28),transparent 40%),radial-gradient(ellipse at 85% 70%,rgba(150,100,40,.25),transparent 45%),repeating-linear-gradient(0deg,rgba(90,60,20,.05) 0 2px,transparent 2px 6px),linear-gradient(90deg,rgba(120,80,30,.3),transparent 7%,transparent 93%,rgba(120,80,30,.3)),#f1e2b8;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.vt{position:absolute;top:6rem;writing-mode:vertical-rl;font:800 1.7rem var(--hf);color:#a4262c;opacity:.65;letter-spacing:.35em;pointer-events:none}.vl{left:1rem}.vr{right:1rem}
+.inkdeco{position:absolute;pointer-events:none;opacity:.4}.d1{right:5rem;top:2.5rem;width:190px}.d2{left:5rem;bottom:2.2rem;width:170px}.d3{right:2.6rem;top:46%;width:40px}
+@media (max-width:760px){.vt,.inkdeco{display:none}}
+.eras{display:grid;gap:1rem;margin-top:1.5rem}
+.era{display:flex;gap:1.1rem;align-items:center;text-align:left;width:100%;padding:1.1rem 1.3rem;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:6px solid var(--a);border-radius:6px;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.era:hover,.era:focus-visible{transform:translateX(6px);box-shadow:0 8px 22px rgba(60,35,10,.3)}
+.era h3{font-size:1.35rem}.era small{color:var(--a);font-weight:700}.era p{margin:.2rem 0 0;color:var(--mute);font-size:.95rem}
+.seal{flex:0 0 auto;width:62px;height:62px;display:grid;place-items:center;background:#a4262c;color:#fbe8c8;border-radius:6px;font:800 1.8rem var(--hf);box-shadow:inset 0 0 0 3px rgba(251,232,200,.5);transform:rotate(-4deg)}
+.ehero{position:relative;overflow:hidden;padding:2.4rem 1.6rem;border:3px double var(--a);border-radius:6px;background:rgba(255,248,225,.55);margin-bottom:1.4rem}
+.ehero .ak{position:absolute;right:1rem;top:-1rem;font:800 8rem/1 var(--hf);color:var(--a);opacity:.18}
+.ehero h3{font-size:clamp(2rem,6vw,3.2rem)}.ehero small{color:var(--a);font-weight:700;font-size:1.05rem}
+.evs{list-style:none;margin:.8rem 0;padding:0 0 0 .2rem;border-left:3px solid var(--a)}.evs li{padding:.35rem 0 .35rem 1rem}.evs b{color:var(--a)}
+.stage{position:relative;aspect-ratio:16/9;max-height:430px;width:100%;overflow:hidden;border-radius:8px;border:4px solid #3b2410;background:linear-gradient(var(--s1,#f9d29d),var(--s2,#ffe9c7));box-shadow:0 10px 30px rgba(60,35,10,.45);margin:1rem 0}
+.stage .mt{position:absolute;left:0;bottom:22%;width:100%;height:38%;opacity:.75}
+.stage .gnd{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#5b4630,#2f2113)}
+.stage .sun{position:absolute;right:12%;top:10%;width:13%;aspect-ratio:1;border-radius:50%;background:#c1272d;box-shadow:0 0 40px rgba(193,39,45,.6)}
+.stage.cut{animation:cut .7s}@keyframes cut{from{filter:brightness(2)}}
+.act span{position:absolute;bottom:19%;margin-left:-1.6rem;font-size:clamp(2rem,7vw,4rem);filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+.an-float{animation:bob 2s ease-in-out infinite}.an-walk{animation:walk 4s linear both}.an-rise{animation:rise 1.4s ease-out both}
+@keyframes bob{50%{transform:translateY(-14px)}}@keyframes walk{from{transform:translateX(-90px)}to{transform:translateX(90px)}}@keyframes rise{from{transform:translateY(70px) scale(.5);opacity:0}}
+.fxp{position:absolute;top:-10%;animation:fall linear infinite}@keyframes fall{to{top:105%;transform:rotate(360deg)}}
+.stage .cap{position:absolute;left:0;right:0;bottom:0;padding:.7rem 1rem;background:rgba(30,18,8,.78);color:#fbe8c8;text-align:center;min-height:3.4rem;font-size:1.02rem}
+.stage .ttl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:1rem;background:rgba(30,18,8,.82);color:#fbe8c8;font:800 clamp(1.4rem,4vw,2.4rem) var(--hf)}.stage .ttl.on{display:grid}
+.stage .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);padding:.8rem 1.5rem;font:700 1.05rem "Exo 2",sans-serif;color:#fff;background:#a4262c;border:3px solid #fbe8c8;border-radius:99px;cursor:pointer;z-index:5}
+@media (prefers-reduced-motion:reduce){.act span,.fxp{animation:none!important}}
+body[data-v=arts]{--bg:#f6f6f3;--bg2:#e8e8e4;--ink:#0d0d0d;--mute:#3d3d3d;--a:#0d0d0d;--b:#0d0d0d;--card:#fff;--line:#0d0d0d;--hf:"Russo One",sans-serif;--pat:radial-gradient(rgba(0,0,0,.13) 1.2px,transparent 1.4px) 0 0/9px 9px,repeating-conic-gradient(from 0deg at 100% 0,rgba(0,0,0,.07) 0 2deg,transparent 2deg 7deg)}
+body[data-v=arts] #sak{display:none}
+body[data-v=arts] h2{background:#0d0d0d;color:#fff;display:inline-block;padding:.2rem 1rem;transform:rotate(-1.5deg);box-shadow:6px 6px 0 #8a8a8a}
+body[data-v=arts] h2 span{color:#fff;text-decoration:underline}body[data-v=arts] h2::after{display:none}
+.mg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:1.5rem}
+.mp{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:.4rem;min-height:230px;padding:.6rem;font:inherit;color:#0d0d0d;background:#fff;border:4px solid #0d0d0d;cursor:pointer;overflow:hidden;text-align:left;grid-column:span 3;transition:transform .15s}
+.mp:nth-child(1),.mp:nth-child(4){grid-column:span 4}.mp:nth-child(2),.mp:nth-child(3){grid-column:span 2}
+.mp svg{width:100%;height:150px}
+.mp .sx{position:absolute;right:.5rem;top:.3rem;font:800 1.7rem "Shippori Mincho",serif;-webkit-text-stroke:1.5px #0d0d0d;color:#fff;paint-order:stroke fill;transform:rotate(8deg)}
+.mp .cb{background:#fff;border:3px solid #0d0d0d;padding:.25rem .7rem;font-weight:700;align-self:flex-start;color:#0d0d0d}
+.mp:hover,.mp:focus-visible{transform:rotate(-1deg) scale(1.02);background:#0d0d0d}.mp:hover svg,.mp:focus-visible svg{filter:invert(1)}
+@media (max-width:700px){.mg{grid-template-columns:1fr}.mp,.mp:nth-child(n){grid-column:auto}}
+.mhero{display:grid;grid-template-columns:1fr 1fr;border:5px solid #0d0d0d;background:#fff;margin-bottom:1.4rem}
+.mhero .h1{background:#0d0d0d;color:#fff;padding:2rem 1.4rem;position:relative;overflow:hidden}
+.mhero .h1 .ak{position:absolute;right:.5rem;bottom:-1rem;font:800 8rem/1 "Shippori Mincho",serif;opacity:.25}
+.mhero h3{font-size:clamp(1.8rem,5vw,2.8rem)}.mhero .h2{background:repeating-conic-gradient(from 0deg at 50% 50%,#0d0d0d 0 .8deg,#fff .8deg 6deg);display:grid;place-items:center;padding:1rem}
+.mhero .h2 svg{width:100%;max-width:260px;background:#fff;border:4px solid #0d0d0d}
+@media (max-width:700px){.mhero{grid-template-columns:1fr}}
+#aart .abody p{border:3px solid #0d0d0d;background:#fff;padding:1rem 1.2rem;box-shadow:6px 6px 0 #0d0d0d;margin:1rem 0}
+#aart .abody h4{background:#0d0d0d;color:#fff;display:inline-block;padding:.2rem .8rem;transform:rotate(-1deg)}
+#aart .abody h4+p::first-letter{float:none;font:inherit;color:inherit;padding:0}
+.bbl{position:relative;border:3px solid #0d0d0d;border-radius:50%/60%;padding:1.6rem 2.2rem;background:#fff;text-align:center;font-weight:700;margin:1.8rem auto;max-width:34rem}
+.bbl::after{content:"";position:absolute;left:18%;bottom:-17px;width:24px;height:24px;background:#fff;border-right:3px solid #0d0d0d;border-bottom:3px solid #0d0d0d;transform:skewX(-20deg) rotate(45deg)}
+body[data-v=arts] .apg a{border:3px solid #0d0d0d;background:#fff;border-radius:0;font-weight:700}
 </style>
 </head>
 <body>
@@ -257,20 +331,17 @@ body[data-v=anime] .gi{border:3px solid #14121f;border-radius:4px;box-shadow:4px
 <section id="history" class="rv">
 <h2>Тысячи лет <span>истории</span></h2>
 <p class="lead">Нажмите на эпоху, чтобы раскрыть подробности.</p>
-<ol class="tl">
-<li><h3><em>ок. 14 000 до н. э.</em>Эпоха Дзёмон</h3><p>Охотники и собиратели создают одну из древнейших в мире керамик со шнуровым орнаментом.</p></li>
-<li><h3><em>710–794</em>Нара</h3><p>Первая постоянная столица. Из Китая приходят буддизм, письменность и государственное устройство.</p></li>
-<li><h3><em>794–1185</em>Хэйан</h3><p>Расцвет придворной культуры в Киото: поэзия, каллиграфия и «Повесть о Гэндзи» Мурасаки Сикибу.</p></li>
-<li><h3><em>1185–1603</em>Эпоха самураев</h3><p>Власть переходит к воинам. Сёгунат Минамото в Камакуре открывает семь веков правления военного сословия.</p></li>
-<li><h3><em>1603–1868</em>Эдо</h3><p>Сёгуны Токугава объединяют страну и почти закрывают её для иностранцев. Растут города, процветают кабуки и гравюры укиё-э.</p></li>
-<li><h3><em>1868</em>Реставрация Мэйдзи</h3><p>Император возвращает власть, самураев сменяет современная армия, а страна стремительно осваивает железные дороги и промышленность.</p></li>
-<li><h3><em>1945–1964</em>Возрождение</h3><p>После войны экономика выросла в одну из крупнейших. В 1964 году прошли Олимпиада в Токио и запуск первого скоростного поезда синкансэн.</p></li>
-</ol>
+<div class="vt vl" aria-hidden="true">日出づる國の物語</div><div class="vt vr" aria-hidden="true">歴史絵巻</div>
+<svg class="inkdeco d1" viewBox="0 0 240 120" aria-hidden="true"><path d="M10 110L90 30Q120 10 150 30L230 110" fill="none" stroke="#2b1d10" stroke-width="3"/><path d="M92 33l12 12 10-8 12 10 10-10 12-2" fill="none" stroke="#2b1d10" stroke-width="2"/><circle cx="190" cy="30" r="14" fill="#a4262c" opacity=".8"/></svg>
+<svg class="inkdeco d2" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 100C30 60 70 30 110 40S160 80 140 100C120 70 90 70 70 90C50 60 20 70 0 100Z" fill="none" stroke="#2b1d10" stroke-width="3"/><path d="M110 40c20-10 40 5 30 25" fill="none" stroke="#2b1d10" stroke-width="3"/><g fill="#2b1d10"><circle cx="150" cy="35" r="3"/><circle cx="162" cy="48" r="2.5"/><circle cx="170" cy="30" r="2"/></g></svg>
+<svg class="inkdeco d3" viewBox="0 0 70 300" aria-hidden="true"><path d="M22 0V300M44 20V300" stroke="#2b1d10" stroke-width="7"/><path d="M14 70h16M14 150h16M14 230h16M36 100h16M36 190h16" stroke="#2b1d10" stroke-width="4"/><path d="M22 80c20-24 38-24 46-12-14 0-30 5-46 12zM44 160c-20-24-38-24-46-12 14 0 30 5 46 12z" fill="#2b1d10"/></svg>
+<div class="eras" id="eras"></div>
+<article id="hart" hidden></article>
 </section>
 
 <section id="regions" class="rv">
 <h2>Карта <span>регионов</span></h2>
-<p class="lead">У каждого края свой характер, диалект и кухня. Выберите регион.</p>
+<p class="lead">У каждого края свой характер, диалект и кухня. Нажмите на карточку или на карте, чтобы прочитать подробную историю региона.</p>
 <svg class="map" viewBox="0 0 300 410" role="group" aria-label="Карта регионов Японии: нажмите на регион">
 <g class="rg" data-i="0" tabindex="0" role="button" aria-label="Хоккайдо"><ellipse cx="225" cy="45" rx="55" ry="32"/><text x="225" y="49">Хоккайдо</text></g>
 <g class="rg" data-i="1" tabindex="0" role="button" aria-label="Тохоку"><ellipse cx="205" cy="118" rx="38" ry="42"/><text x="205" y="122">Тохоку</text></g>
@@ -280,8 +351,10 @@ body[data-v=anime] .gi{border:3px solid #14121f;border-radius:4px;box-shadow:4px
 <g class="rg" data-i="5" tabindex="0" role="button" aria-label="Кюсю"><ellipse cx="55" cy="292" rx="30" ry="28"/><text x="55" y="296">Кюсю</text></g>
 <g class="rg" data-i="6" tabindex="0" role="button" aria-label="Окинава"><ellipse cx="45" cy="372" rx="30" ry="12"/><text x="45" y="376">Окинава</text></g>
 </svg>
-<div class="tabs" id="tabs"></div>
-<div class="panel card" id="panel" aria-live="polite"></div>
+<div class="rgrid" id="rgrid"></div>
+<article id="rart" hidden></article>
+<div class="tabs" id="tabs" style="display:none"></div>
+<div class="panel card" id="panel" aria-live="polite" style="display:none"></div>
 </section>
 
 <section id="culture" class="rv">
@@ -323,16 +396,11 @@ body[data-v=anime] .gi{border:3px solid #14121f;border-radius:4px;box-shadow:4px
 </section>
 
 <section id="arts" class="rv">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="tone" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#111"/></pattern></defs></svg>
 <h2>Искусство <span>и ремёсла</span></h2>
-<p class="lead">От придворного театра до гравюр, которые вдохновили европейских импрессионистов.</p>
-<div class="grid">
-<div class="card"><div class="k">浮</div><h3>Укиё-э</h3><p>Гравюры эпохи Эдо о «плывущем мире»: актёры, красавицы, пейзажи. «Большая волна в Канагаве» Хокусая (около 1831 г.) — одно из самых узнаваемых изображений в мире.</p></div>
-<div class="card"><div class="k">能</div><h3>Театр Но</h3><p>Один из старейших живых театров мира. Маски, медленные движения и флейта рассказывают истории о призраках и судьбе.</p></div>
-<div class="card"><div class="k">歌</div><h3>Кабуки</h3><p>Яркий театр эпохи Эдо с эффектным гримом, костюмами и вращающейся сценой. Все роли в нём исполняют мужчины.</p></div>
-<div class="card"><div class="k">金</div><h3>Кинцуги</h3><p>Разбитую керамику склеивают лаком с золотом, и шов становится украшением. Это японская философия принятия «шрамов».</p></div>
-<div class="card"><div class="k">紙</div><h3>Оригами и васи</h3><p>Складывание бумаги и традиционная бумага васи из волокон коузо. Её используют для ширм, фонарей и дверей-сёдзи.</p></div>
-<div class="card"><div class="k">刀</div><h3>Катана</h3><p>Клинок многослойной ковки считается вершиной кузнечного дела. Мастера до сих пор работают по старинной технологии.</p></div>
-</div>
+<p class="lead">От придворного театра до гравюр, вдохновивших импрессионистов. Нажмите на «кадр», чтобы прочитать историю.</p>
+<div class="mg" id="mg"></div>
+<article id="aart" hidden></article>
 </section>
 
 <section id="food" class="rv">
@@ -470,7 +538,7 @@ body[data-v=anime] .gi{border:3px solid #14121f;border-radius:4px;box-shadow:4px
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const SB_URL="https://iucgtcebwnchdficbsoj.supabase.co",SB_KEY="sb_publishable_CjavWmUj1ulIkj1GhY86_w_lfpRwlRY";
+const SB_URL="https://iucgtcebwnchdficbsoj.supabase.co",SB_KEY="ВСТАВЬТЕ_ANON_KEY";
 const sb=(window.supabase&&!SB_KEY.startsWith("ВСТАВЬТЕ"))?window.supabase.createClient(SB_URL,SB_KEY):null;
 const dlg=document.getElementById("dlg"),au=document.getElementById("au"),af=document.getElementById("af"),am=document.getElementById("amsg"),go=document.getElementById("go");
 let up=true,user=null;
@@ -632,14 +700,14 @@ if(sb)sb.auth.onAuthStateChange(()=>{form();load()});form();load()}
 
 {const secs=[...document.querySelectorAll("section[id]")],hero=$("top"),nv=[...document.querySelectorAll("nav a[href^='#']")],pg=document.createElement("div");
 pg.className="pg";document.querySelector("footer").before(pg);
-function route(sc){let id=decodeURIComponent(location.hash.slice(1))||"top";const t=$(id),home=id=="top"||id=="stats"||!t||t.hidden,key="#"+(home?"top":id);
+function route(sc){let id=decodeURIComponent(location.hash.slice(1))||"top";const sb2=id.split("/");id=sb2[0];const t=$(id),home=id=="top"||id=="stats"||!t||t.hidden,key="#"+(home?"top":id);
 hero.classList.toggle("off",!home);document.body.dataset.v=home?"home":id;
 secs.forEach(x=>{const on=home?x.id=="stats":x.id==id;x.classList.toggle("off",!on);if(on)x.classList.add("in")});
 const i=nv.findIndex(a=>a.getAttribute("href")==key);
 nv.forEach((a,j)=>{if(j==i){a.setAttribute("aria-current","page");a.scrollIntoView({inline:"center",block:"nearest"})}else a.removeAttribute("aria-current")});
 pg.textContent="";[[i-1,0],[i+1,1]].forEach(([j,nx])=>{const a0=nv[j];if(!a0)return;const a=document.createElement("a");a.href=a0.getAttribute("href");a.textContent=nx?a0.textContent+" →":"← "+a0.textContent;pg.appendChild(a)});
 document.title=(i>0?nv[i].textContent+" · ":"")+"日本 — Япония";
-if(sc)window.scrollTo({top:0,behavior:"instant"})}
+if(window.rh)window.rh(sb2[1]||"");if(window.hh)window.hh(sb2[1]||"");if(window.ah)window.ah(sb2[1]||"");if(sc)window.scrollTo({top:0,behavior:"instant"})}
 addEventListener("hashchange",()=>route(1));route(0)}
 
 {const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -793,6 +861,125 @@ l.forEach(x=>{const a=document.createElement("a"),b=document.createElement("b"),
 ps.oninput=pr;$("pkr").onclick=()=>{const t=[...pl2.children];if(!t.length)return;t.forEach(x=>x.classList.remove("hit"));const e=t[Math.random()*t.length|0];e.classList.add("hit");e.scrollIntoView({behavior:"smooth",block:"center"})};pr()}
 
 document.querySelector(".cta").addEventListener("click",e=>{e.preventDefault();if(location.hash!=="#history")location.hash="history";else dispatchEvent(new HashChangeEvent("hashchange"))});
+
+{const K={stats:"数",history:"史",regions:"地",culture:"文",faith:"神",lang:"言",arts:"芸",food:"食",anime:"漫",wiki:"知",practice:"習",trip:"旅",cal:"暦",future:"未",talk:"話"};
+Object.keys(K).forEach(k=>{const e=$(k);if(e)e.dataset.k=K[k]});
+const RG=[["hokkaido","Хоккайдо","北海道","#5b86e5","#36d1dc","Суровый север: снег, вулканы и культура айнов",
+["Остров веками называли Эдзо, и его коренные жители, айны, создали собственный язык, религию и ремёсла. С XVII века на юге острова правил род Мацумаэ, который торговал с айнами и ограничивал их.","В 1869 году правительство Мэйдзи дало острову нынешнее имя, означающее «путь Северного моря», и учредило Комиссию по освоению. Приезжали поселенцы, росли города, а американец Уильям Кларк в 1876 году помог открыть в Саппоро сельскохозяйственный колледж, где прозвучало его знаменитое «Мальчики, дерзайте!».","В 1972 году в Саппоро прошла первая в Азии зимняя Олимпиада. В 2008 году парламент признал айнов коренным народом, а в 2020-м в Сирао открылся национальный музей Упопой, посвящённый их культуре."],
+["Саппоро и снежный фестиваль в феврале","Хакодатэ и крепость Горёкаку в форме звезды","Национальный парк Сиретоко (ЮНЕСКО)","Лавандовые поля Фурано летом"],"Мисо-рамэн, суп-карри, краб, морской ёж и баранина «Чингисхан»."],
+["tohoku","Тохоку","東北","#b24592","#f15f79","Земля фестивалей, сакэ и тихих онсэнов",
+["В древности эти земли населяли эмиси, которые долго сопротивлялись двору Ямато. Лишь в начале IX века полководец Саканоуэ-но Тамурамаро подчинил регион, победив вождя Атэруи.","В XII веке род Фудзивара из Хираидзуми создал здесь собственное золотое царство: Золотой зал храма Тюсондзи сегодня входит в список ЮНЕСКО. В 1689 году по этим местам прошёл поэт Мацуо Басё и описал путь в книге «По тропинкам Севера».","В начале XVII века Датэ Масамунэ основал Сэндай. 11 марта 2011 года регион пережил сильнейшее землетрясение и цунами, и восстановление продолжается, а праздники вроде небуты в Аомори и танабаты в Сэндае живут."],
+["Мацусима: сотни сосновых островков в заливе","Гинзан-онсэн в Ямагате, городок под снегом","Хираидзуми и храм Тюсондзи","Фестиваль небута в Аомори в августе"],"Говяжий язык гю-тан в Сэндае, лапша «ванко» из Мориоки, яблоки Аомори и местное сакэ."],
+["kanto","Канто","関東","#8e44ad","#ff9ff3","Токио, Камакура и храмы Никко",
+["В 1185 году Минамото-но Ёритомо основал в Камакуре первый военный сёгунат, и воины сменили придворных аристократов у власти. Огромный бронзовый Будда Камакуры напоминает о той эпохе.","В 1603 году Токугава Иэясу сделал рыбацкую деревню Эдо центром сёгуната. Город вырос в один из крупнейших в мире, а в 1868 году получил название Токио, «восточная столица», когда сюда переехал император.","Великое землетрясение Канто 1923 года и разрушения 1945-го не сломили город, и его отстроили заново. В 1964 году здесь прошла Олимпиада, а рядом запустили синкансэн, и Токио стал символом современной Японии."],
+["Асакуса и храм Сэнсодзи","Святилище Мэйдзи в центре Токио","Никко: пышное святилище Тосёгу","Камакура и Большой Будда"],"Суси в стиле эдомаэ, тэмпура, соба и монджа-яки."],
+["kansai","Кансай","関西","#f6416c","#ffb88c","Киото, Нара и Осака: колыбель культуры",
+["В 710 году столицей стала Нара, где позже построили храм Тодайдзи с Большим Буддой. В 794 году двор перебрался в Хэйан-кё, будущий Киото, и более тысячи лет там жили императоры, расцветали поэзия, театр и чайная культура.","Осака стала торговым сердцем страны: Тоётоми Хидэёси построил здесь замок в 1583 году, а город прозвали «кухней нации». Замок Химэдзи, один из лучших сохранившихся, попал в список ЮНЕСКО в 1993 году.","Гавань Кобэ открылась для иностранцев в 1868 году, а землетрясение 1995 года стало тяжёлым испытанием. В 1970 году в Осаке прошла Всемирная выставка Экспо, а в 2025-м ещё одна."],
+["Фусими Инари и тысячи красных ворот","Киёмидзудэра и квартал Гион","Нара: олени и Тодайдзи","Замок Химэдзи"],"Такояки и окономияки в Осаке, кайсэки и тофу в Киото, чай из Удзи и говядина кобэ."],
+["shikoku","Сикоку","四国","#43cea2","#185a9d","Остров паломников и горных мостов",
+["Название «Сикоку» значит «четыре страны», по старым провинциям Ава, Сануки, Ийо и Тоса. Остров долго оставался в стороне от больших дорог, и это сохранило его тихий характер.","Монах Кукай, родившийся здесь в 774 году, основал школу сингон. С ним связан паломнический маршрут Хэнро по 88 храмам длиной около 1200 км, и паломники в белых одеждах идут по нему и сегодня.","Уроженец Тосы Сакамото Рёма стал одним из героев конца эпохи сёгунов. В 1988 году мост Сэто-Охаси связал остров с Хонсю, а старые традиции вроде танца ава-одори в Токусиме сохранились."],
+["Онсэн Дого в Мацуяме, один из старейших","Подвесные мосты из лиан в долине Ия","Водовороты Наруто","Остров искусства Наосима"],"Лапша удон сануки, жареная курица, мандарины и цитрус судати."],
+["kyushu","Кюсю","九州","#ff6a5e","#ffb347","Вулканы, порты и окно в мир",
+["Кюсю ближе всего к материку, поэтому здесь страна встречалась с миром. В 1274 и 1281 годах монгольские флоты пытались высадиться у залива Хаката, но их остановили оборона и шторма, которые японцы назвали «камикадзе», «божественным ветром».","В эпоху изоляции Нагасаки оставался единственным окном: голландцам разрешили торговать на искусственном острове Дэдзима. Здесь же сохранились скрытые христиане, чьи поселения вошли в список ЮНЕСКО в 2018 году.","Сацума на юге стала одним из центров реформ Мэйдзи, а её лидер Сайго Такамори позже возглавил восстание 1877 года. Сегодня остров славится вулканами Асо и Сакурадзима и фарфором из Арита."],
+["Вулкан Сакурадзима у Кагосимы","Кальдера Асо","Нагасаки: Дэдзима и старый порт","Онсэн-город Бэппу"],"Тонкоцу-рамэн в Фукуоке, уличные ятай, нагасакская тямпон и сётю из Кагосимы."],
+["okinawa","Окинава","沖縄","#00c9ff","#92fe9d","Тропики и королевство Рюкю",
+["В 1429 году король Сё Хаси объединил острова в королевство Рюкю. Оно торговало с Китаем, Кореей и Юго-Восточной Азией, а замок Сюри был его столицей. Культура получилась особой: свой язык, музыка с трёхструнным сансином и танец эйса.","В 1609 году княжество Сацума вторглось в Рюкю, но королевство ещё долго сохраняло видимость независимости. В 1879 году его присоединили к Японии как префектуру Окинава. Самые тяжёлые испытания пришлись на 1945 год, когда на острове шли крупные бои.","До 15 мая 1972 года Окинава находилась под управлением США. Замок Сюри сильно пострадал от пожара в 2019 году, и его восстанавливают. Здесь родилось каратэ, а жители славятся долголетием."],
+["Замок Сюри и места гусуку (ЮНЕСКО)","Океанариум Тюрауми","Пляжи островов Исигаки и Мияко","Улица Кокусай-дори в Нахе"],"Гоя-тямпуру, окинавская соба, свиные рёбрышки и фиолетовый батат бени-имо."]];
+const rgd=$("rgrid"),art=$("rart"),mp=document.querySelector("#regions .map");
+function mk(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+RG.forEach(r=>{const b=mk("button","","rc"),k=mk("i",r[2],"rk");b.type="button";b.style.background="linear-gradient(135deg,"+r[3]+","+r[4]+")";k.setAttribute("aria-hidden","true");b.append(k,mk("h3",r[1]),mk("span",r[5]));b.onclick=()=>{location.hash="regions/"+r[0]};rgd.appendChild(b)});
+document.querySelectorAll(".rg").forEach(g=>{const f=()=>{location.hash="regions/"+RG[+g.dataset.i][0]};g.onclick=f;g.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();f()}}});
+window.rh=function(sub){const i=RG.findIndex(r=>r[0]==sub);art.textContent="";art.hidden=i<0;rgd.classList.toggle("off",i>=0);mp.classList.toggle("off",i>=0);if(i<0)return;
+const r=RG[i],h=mk("div","","ahero"),b=mk("div","","abody"),k=mk("span",r[2],"ak");h.style.background="linear-gradient(135deg,"+r[3]+","+r[4]+")";k.setAttribute("aria-hidden","true");h.append(k,mk("h3",r[1]),mk("p",r[5]));
+b.appendChild(mk("h4","История"));r[6].forEach(t=>b.appendChild(mk("p",t)));b.appendChild(mk("h4","Что посмотреть"));const u=mk("ul");r[7].forEach(t=>u.appendChild(mk("li",t)));b.append(u,mk("h4","Что попробовать"),mk("p",r[8]));
+const n=mk("div","","apg"),bk=mk("a","← Все регионы");bk.href="#regions";n.appendChild(bk);
+[[i-1,0],[i+1,1]].forEach(([j,nx])=>{if(RG[j]){const a=mk("a",nx?RG[j][1]+" →":"← "+RG[j][1]);a.href="#regions/"+RG[j][0];n.appendChild(a)}});
+art.append(h,b,n)};
+rh(decodeURIComponent(location.hash.slice(1)).split("/")[1]||"")}
+
+{const cm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const CL={d:["#f9d29d","#ffe9c7"],n:["#1e1b4b","#4b3b7a"],g:["#6b7b8c","#aab7c4"],l:["#cfe8c3","#f6f0c0"],s:["#f7a072","#fbd3a2"],p:["#ffd1e0","#fff0f5"],f:["#7a2a1a","#e0693a"]},FX={petal:"🌸",rain:"💧",snow:"❄",leaf:"🍁",star:"✦"};
+const ER=[["jomon","Дзёмон и Яёи","до 250 г. н. э.","縄","Охотники, глиняные сосуды и первые рисовые поля",
+[["Около 14 000 лет до н. э. охотники-собиратели лепят глиняные сосуды со шнуровым узором.","d","🛖,🏺,🦌","walk",""],["Они живут в полуземлянках, ловят рыбу и собирают орехи.","l","🐟,🌰,🛖","float",""],["Около III века до н. э. с материка приходят рис и бронза: начинается эпоха Яёи.","l","🌾,🌾,🌾","rise",""],["Растут деревни, а вместе с ними появляются вожди и первые государства.","s","🛖,🌾,🏺","rise","leaf"]],
+["Эпоха Дзёмон («шнуровой узор») началась около 14 000 лет до н. э. и длилась свыше десяти тысяч лет. Люди жили охотой, рыболовством и собирательством, а глиняные сосуды с рельефным узором считаются одними из древнейших в мире.","Около III века до н. э. с материка пришли выращивание риса, обработка бронзы и железа, и начался период Яёи. Появились постоянные поселения, ирригация, запасы зерна, а с ними и неравенство, вожди и борьба за землю.","Китайские хроники того времени упоминают страну Ва и правительницу Химико, жрицу-шаманку. Где именно находилось её государство Яматай, учёные спорят до сих пор."],
+["≈14 000 до н. э. — первые глиняные сосуды","≈300 до н. э. — рис и металл с материка","III век — правительница Химико"]],
+["kofun","Кофун и Асука","250–710","墳","Курганы, буддизм и первые законы",
+[["В III–VII веках правители хоронят себя в огромных курганах в форме замочной скважины.","g","⛰️,🐎,🏺","walk",""],["Двор Ямато подчиняет большую часть страны.","d","👑,🏯,📜","float",""],["В VI веке из Кореи приходит буддизм.","s","🙏,🏯","rise","leaf"],["В 604 году принц Сётоку издаёт «Конституцию из семнадцати статей».","d","📜,👑","rise",""]],
+["В эпоху Кофун правящая знать сооружала огромные курганы. Самый большой, гробница Нинтоку близ Сакаи, имеет форму замочной скважины. В могилы клали глиняные фигурки ханива: воинов, лошадей, домики.","К VI веку двор Ямато подчинил большую часть страны. Из Кореи пришли письменность, конфуцианство и буддизм; род Сога поддержал новую веру и сделал её государственной.","Принц Сётоку, регент императрицы Суйко, в 604 году издал «Конституцию из семнадцати статей», призывавшую к гармонии и служению государству. В 645 году реформы Тайка начали строить централизованное государство по китайскому образцу."],
+["III–VII века — курганы кофун","VI век — буддизм при дворе","604 — Конституция Сётоку","645 — реформы Тайка"]],
+["nara","Нара","710–794","奈","Первая столица и Большой Будда",
+[["В 710 году столицей становится Хэйдзё-кё, будущая Нара.","d","🏯,⛩️","float","petal"],["Строится храм Тодайдзи с гигантским бронзовым Буддой.","s","🙏,🏯","rise",""],["Составляются первые летописи: «Кодзики» и «Нихон сёки».","d","📜,🖌️","float",""],["В 784 году двор покидает Нару.","g","🐎,🏯","walk","rain"]],
+["Нара, основанная в 710 году, стала первой постоянной столицей. Её планировку копировали с танской Чанъани: прямые улицы, дворец на севере, храмы по сторонам.","Буддизм стал государственной религией. Император Сёму приказал отлить огромного Будду для храма Тодайдзи, освящение состоялось в 752 году. Зал Дайбуцудэн и сегодня остаётся одним из крупнейших деревянных зданий мира.","Тогда же составили древнейшие летописи «Кодзики» (712) и «Нихон сёки» (720) и антологию стихов «Манъёсю». В 784 году двор покинул Нару, спасаясь от влияния монастырей."],
+["710 — столица в Наре","712 — «Кодзики»","752 — освящение Большого Будды","784 — двор покидает Нару"]],
+["heian","Хэйан","794–1185","平","Придворная поэзия и расцвет аристократии",
+[["В 794 году столицей становится Хэйан-кё, будущий Киото.","p","🏯,🌸","float","petal"],["Дамы пишут стихи и романы, а Мурасаки Сикибу создаёт «Повесть о Гэндзи».","n","🎎,🖌️,📜","float","star"],["В провинциях набирают силу воины родов Тайра и Минамото.","g","⚔️,🐎","walk",""],["В 1185 году Минамото побеждают в морской битве при Данноура.","f","⛵,⚔️","float","rain"]],
+["Столица Хэйан-кё (Киото) оставалась центром страны более тысячи лет. Род Фудзивара правил как регенты, выдавая дочерей за императоров. Двор жил в мире церемоний, музыки и поэзии.","Японцы создали собственную слоговую письменность кана, и расцвела женская литература: «Записки у изголовья» Сэй Сёнагон и «Повесть о Гэндзи» Мурасаки Сикибу (начало XI века) считаются классикой.","Пока придворные писали стихи, в провинциях росла военная знать. Роды Тайра и Минамото схватились за власть, и в 1185 году Минамото победили в морской битве при Данноура. Эпоха придворной аристократии закончилась."],
+["794 — основание Хэйан-кё","≈1008 — «Повесть о Гэндзи»","1185 — битва при Данноура"]],
+["samurai","Эпоха самураев","1185–1603","鎌","Сёгуны, монгольские бури и объединение страны",
+[["Минамото-но Ёритомо становится сёгуном, и власть переходит к воинам.","g","⚔️,🏯","walk",""],["Дважды монголы пытаются вторгнуться, но их флот разбивают шторма.","g","🌊,⛵","float","rain"],["С 1467 года страна погружается в эпоху междоусобиц Сэнгоку.","f","🔥,⚔️,🐎","walk",""],["Ода Нобунага, Тоётоми Хидэёси и Токугава Иэясу объединяют страну.","s","🏯,👑","rise",""]],
+["В 1192 году император пожаловал Минамото-но Ёритомо титул сёгуна, и из Камакуры начали править воины-самураи. Сложились кодекс чести и дисциплины, а дзэн-буддизм стал любимой верой воинов.","В 1274 и 1281 годах монголы пытались вторгнуться в Японию, но высадки остановили оборона и тайфуны, получившие название «камикадзе». Победа дорого обошлась казне, и власть камакурских сёгунов ослабла.","С 1467 года, после войны Онин, страна полтора века жила в междоусобицах: это эпоха Сэнгоку. Ода Нобунага, Тоётоми Хидэёси и Токугава Иэясу один за другим шли к объединению, а в 1600 году Иэясу победил в битве при Сэкигахара."],
+["1192 — сёгунат в Камакуре","1274 и 1281 — монгольские вторжения","1467 — война Онин","1600 — битва при Сэкигахара"]],
+["edo","Эдо","1603–1868","江","Два века мира, кабуки и закрытая страна",
+[["В 1603 году Токугава Иэясу становится сёгуном, и центром власти становится Эдо.","d","🏯,👑","float",""],["Страна закрывается для иностранцев, торговля идёт лишь через Нагасаки.","g","⛵,🏮","float","rain"],["Горожане смотрят кабуки, читают книги, собирают гравюры укиё-э.","s","🎭,🎎,🏮","float","leaf"],["В 1853 году у берегов появляются чёрные корабли Перри.","n","🚢,💨","walk",""]],
+["Токугава Иэясу создал устойчивый порядок: страну поделили на уделы даймё, а общество на сословия: самураи, крестьяне, ремесленники и купцы. Даймё обязали часть года жить в Эдо, что укрепило столицу и дороги.","В 1630-х годах власти закрыли страну для большинства иностранцев и запретили христианство. Торговля с голландцами и китайцами шла лишь в Нагасаки. Более двухсот лет мира принесли расцвет городской культуры: кабуки, кукольный театр бунраку, хайку Басё и цветные гравюры укиё-э.","К середине XIX века сёгунат слабел. В 1853 году эскадра американского коммодора Перри потребовала открыть порты, и в 1868 году после гражданской войны власть вернулась императору."],
+["1603 — сёгунат Токугава","1630-е — закрытие страны","1853 — приход эскадры Перри","1868 — возвращение власти императору"]],
+["meiji","Мэйдзи и первая половина XX века","1868–1945","明","Реформы, железные дороги и война",
+[["В 1868 году начинается эпоха Мэйдзи, император переезжает в Токио.","d","👑,🏙️","rise",""],["Самураев сменяет современная армия, строятся заводы и железные дороги.","s","🚂,🏭","walk",""],["В 1889 году принята первая конституция.","d","📜,🏛️","float",""],["XX век приносит войны, потрясения и разруху.","f","⚔️,🔥","float","rain"]],
+["Правительство Мэйдзи отменило сословия, создало армию по европейскому образцу и строило заводы, школы и железные дороги. Первая линия соединила Токио и Йокогаму в 1872 году. Японцы изучали Запад, но сохраняли свои традиции.","В 1889 году принята конституция, в 1890-м собрался первый парламент. Япония выиграла войны с Китаем (1894–1895) и Россией (1904–1905) и стала одной из ведущих держав Азии.","В 1923 году Токио пострадал от Великого землетрясения Канто. В 1930-х годах к власти пришли милитаристы, а Вторая мировая война закончилась для страны капитуляцией в августе 1945 года после тяжёлых разрушений."],
+["1868 — Реставрация Мэйдзи","1872 — первая железная дорога","1889 — конституция","1945 — капитуляция"]],
+["modern","Послевоенная Япония","1945 — наши дни","今","От разрухи к технологическому чуду",
+[["После 1945 года страна заново отстраивается.","g","🏗️,🏙️","rise",""],["В 1964 году проходят Олимпиада и запускается синкансэн.","d","🚄,🏟️","walk",""],["Японская электроника, игры, манга и аниме завоёвывают мир.","n","📺,🎮,🤖","float","star"],["Сегодня страна хранит традиции и смотрит в будущее.","p","⛩️,🗼,🌸","float","petal"]],
+["Конституция 1947 года сделала императора символом государства и отказалась от войны как средства решения споров. Реформы и труд людей запустили экономический рост, который назвали «японским чудом».","В 1964 году в Токио прошла Олимпиада, а за несколько дней до неё запустили первый скоростной поезд синкансэн. Японские автомобили, электроника, видеоигры, манга и аниме стали узнаваемы во всём мире.","С 1990-х годов экономика росла медленнее, а страна столкнулась со старением населения. В 2011 году её потрясли землетрясение и цунами на северо-востоке. В 2019 году на престол взошёл император Нарухито, началась эпоха Рэйва."],
+["1947 — новая конституция","1964 — Олимпиада и синкансэн","2011 — землетрясение и цунами","2019 — начало эпохи Рэйва"]]];
+const eras=$("eras"),hart=$("hart");let stp=()=>{};
+function mk(t,x,c){const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
+ER.forEach(r=>{const b=mk("button","","era"),d=mk("div"),sl=mk("div",r[3],"seal");b.type="button";sl.setAttribute("aria-hidden","true");d.append(mk("small",r[2]),mk("h3",r[1]),mk("p",r[4]));b.append(sl,d);b.onclick=()=>{location.hash="history/"+r[0]};eras.appendChild(b)});
+function player(box,r){const sc=r[5];box.innerHTML='<div class="stage"><svg class="mt" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 100V72C50 64 90 40 140 62L200 8L262 56C300 46 350 62 400 72V100Z" fill="#4a3b52"/><path d="M180 24l20-16 20 16-10-4-10 8-10-8z" fill="#fff" opacity=".85"/></svg><div class="sun"></div><div class="gnd"></div><div class="act"></div><div class="fxl"></div><div class="ttl"></div><div class="cap" aria-live="polite"></div><button type="button" class="play">▶ Смотреть серию</button></div>';
+const st=box.firstChild,act=st.querySelector(".act"),fxl=st.querySelector(".fxl"),ttl=st.querySelector(".ttl"),cap=st.querySelector(".cap"),btn=st.querySelector(".play");let tm;
+stp=()=>clearTimeout(tm);cap.textContent="Серия: «"+r[1]+"», 4 сцены по несколько секунд.";
+function show(i){const s=sc[i],c=CL[s[1]];st.style.setProperty("--s1",c[0]);st.style.setProperty("--s2",c[1]);st.classList.remove("cut");void st.offsetWidth;st.classList.add("cut");cap.textContent=s[0];act.textContent="";
+const a=s[2].split(",");a.forEach((g,j)=>{const e=mk("span",g);e.style.left=(a.length==1?50:20+j*60/(a.length-1))+"%";e.style.animationDelay=j*.25+"s";e.className="an-"+s[3];act.appendChild(e)});
+fxl.textContent="";if(s[4]&&!cm)for(let n=0;n<14;n++){const f=mk("span",FX[s[4]],"fxp");f.style.cssText="left:"+Math.random()*100+"%;animation-duration:"+(3+Math.random()*3)+"s;animation-delay:"+Math.random()*2+"s;font-size:"+(.9+Math.random()*.8)+"rem";fxl.appendChild(f)}
+tm=setTimeout(()=>{if(i<sc.length-1)show(i+1);else{ttl.textContent="Конец серии";ttl.className="ttl on";btn.textContent="↻ Смотреть снова";btn.hidden=false}},4300)}
+btn.onclick=()=>{clearTimeout(tm);btn.hidden=true;ttl.textContent=r[3]+" · "+r[1];ttl.className="ttl on";tm=setTimeout(()=>{ttl.className="ttl";show(0)},1800)}}
+window.hh=function(sub){stp();stp=()=>{};const i=ER.findIndex(r=>r[0]==sub);hart.textContent="";hart.hidden=i<0;eras.classList.toggle("off",i>=0);if(i<0)return;
+const r=ER[i],h=mk("div","","ehero"),b=mk("div","","abody"),k=mk("span",r[3],"ak"),pl=mk("div");k.setAttribute("aria-hidden","true");h.append(k,mk("small",r[2]),mk("h3",r[1]),mk("p",r[4]));
+b.append(mk("h4","Серия эпохи"),pl,mk("h4","История"));r[6].forEach(t=>b.appendChild(mk("p",t)));b.appendChild(mk("h4","Ключевые события"));const u=mk("ul","","evs");r[7].forEach(t=>{const li=mk("li"),p=t.split(" — ");li.append(mk("b",p[0]+" — "),document.createTextNode(p[1]));u.appendChild(li)});b.appendChild(u);
+const n=mk("div","","apg"),bk=mk("a","← Все эпохи");bk.href="#history";n.appendChild(bk);
+[[i-1,0],[i+1,1]].forEach(([j,nx])=>{if(ER[j]){const a=mk("a",nx?ER[j][1]+" →":"← "+ER[j][1]);a.href="#history/"+ER[j][0];n.appendChild(a)}});
+hart.append(h,b,n);player(pl,r)};
+hh(decodeURIComponent(location.hash.slice(1)).split("/")[1]||"")}
+
+{const T=`<path d="M0 140V95C20 70 40 40 80 35C110 32 135 50 130 75C120 55 100 52 85 60C100 62 112 78 105 100C130 95 150 100 200 98V140Z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M80 35C100 22 128 28 134 50C122 40 108 40 96 46Z" fill="#111"/><path d="M140 55l8-10M150 65l10-8M158 52l8-8" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M150 98L178 70L200 98Z" fill="url(#tone)" stroke="#111" stroke-width="2"/><circle cx="170" cy="30" r="12" fill="#111"/>`;
+const SV={ukiyo:T,
+noh:`<ellipse cx="100" cy="75" rx="45" ry="58" fill="#fff" stroke="#111" stroke-width="4"/><path d="M62 62Q76 54 90 64M110 64Q124 54 138 62M64 74Q76 80 88 74M112 74Q124 80 136 74M100 78v14M88 108Q100 114 112 108" stroke="#111" stroke-width="4" fill="none"/><path d="M60 20Q100 -5 140 20L132 45Q100 30 68 45Z" fill="#111"/><ellipse cx="68" cy="95" rx="9" ry="6" fill="url(#tone)"/><ellipse cx="132" cy="95" rx="9" ry="6" fill="url(#tone)"/>`,
+kabuki:`<circle cx="100" cy="78" r="50" fill="#fff" stroke="#111" stroke-width="4"/><path d="M58 62L90 74M142 62L110 74M60 92L40 110M140 92L160 110M72 108L60 128M128 108L140 128" stroke="#111" stroke-width="6" stroke-linecap="round"/><path d="M62 80C70 94 82 94 90 82M138 80C130 94 118 94 110 82M85 112Q100 120 115 112" fill="none" stroke="#111" stroke-width="3"/><path d="M50 40L100 8L150 40L120 28L100 42L80 28Z" fill="#111"/>`,
+bunraku:`<ellipse cx="100" cy="60" rx="32" ry="38" fill="#fff" stroke="#111" stroke-width="4"/><path d="M68 45Q100 5 132 45Q124 30 100 28Q76 30 68 45Z" fill="#111"/><circle cx="100" cy="18" r="11" fill="#111"/><path d="M85 58h8M107 58h8M92 76Q100 80 108 76M100 0V8M160 70l-16 30M170 80l-10 24" stroke="#111" stroke-width="3" fill="none"/><path d="M60 108L100 96L140 108L150 140H50Z" fill="url(#tone)" stroke="#111" stroke-width="3"/>`,
+sho:`<path d="M150 40C120 5 50 15 40 70C30 120 90 140 140 115C165 100 170 80 165 65" fill="none" stroke="#111" stroke-width="14" stroke-linecap="round"/><text x="78" y="92" font-size="40" font-family="serif" font-weight="700" fill="#111">永</text><path d="M170 132L192 80" stroke="#111" stroke-width="9" stroke-linecap="round"/><path d="M188 76L198 52L200 80Z" fill="#111"/>`,
+kintsugi:`<path d="M30 60H170C170 110 140 128 100 128C60 128 30 110 30 60Z" fill="#fff" stroke="#111" stroke-width="4"/><ellipse cx="100" cy="60" rx="70" ry="12" fill="#fff" stroke="#111" stroke-width="4"/><path d="M70 68L84 88L72 104L92 124M138 66L124 90L140 108" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 92Q100 72 155 92V100Q100 86 45 106Z" fill="url(#tone)"/><path d="M178 14l5 10 10 5-10 5-5 10-5-10-10-5 10-5z" fill="#111"/>`,
+origami:`<path d="M20 90L100 70L180 30L150 80L110 92L100 130L80 96Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M100 70L110 92M80 96L100 70M100 70L150 80" stroke="#111" stroke-width="2"/><path d="M100 70L58 38L90 66Z" fill="url(#tone)" stroke="#111" stroke-width="2"/><path d="M180 30L197 37L183 43Z" fill="#111"/>`,
+katana:`<path d="M16 124L170 24L176 32L28 134Z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M30 122L166 34" stroke="#111" stroke-width="2" stroke-dasharray="6 3 2 3"/><ellipse cx="174" cy="28" rx="6" ry="14" transform="rotate(35 174 28)" fill="#111"/><path d="M178 30L198 8" stroke="#111" stroke-width="10" stroke-linecap="round"/><path d="M184 24l8 8M190 18l8 8" stroke="#fff" stroke-width="2"/>`};
+const AR=[["ukiyo","Укиё-э","浮","ザザッ","Гравюры «плывущего мира»",["Укиё-э («картины плывущего мира») родились в эпоху Эдо как искусство горожан. Хисикава Моронобу в XVII веке начал печатать гравюры с досок, и картины стали доступны не только знати.","Над каждым листом работали четыре человека: художник, резчик, печатник и издатель. С 1760-х годов Судзуки Харунобу ввёл многоцветную печать, а Утамаро и Сяраку прославились портретами красавиц и актёров.","В 1830-х годах Хокусай создал серию «Тридцать шесть видов Фудзи» с «Большой волной», а Хиросигэ — «Пятьдесят три станции Токайдо». Позже эти гравюры вдохновили импрессионистов и Ван Гога."],"По распространённой легенде, европейские художники впервые увидели гравюры Хокусая, когда их использовали вместо упаковочной бумаги для фарфора.",["Хокусай (1760–1849): «Большая волна»","Хиросигэ (1797–1858): виды дорог и дождя","Китагава Утамаро (≈1753–1806): красавицы"]],
+["noh","Театр Но","能","シーン","Тишина, маски и призраки",["Но сложился в XIV веке: актёр Канъами и его сын Дзэами при поддержке сёгуна Асикага Есимицу превратили народные представления в строгое искусство. Дзэами оставил трактаты об актёрском мастерстве и красоте «юген», тихой тайны.","Действие идёт медленно, под флейту, барабаны и хор. Главный актёр часто играет призрака или божество в маске, а зрители словно видят сон о прошлом. Сцена с мостиком и нарисованной сосной на стене почти не менялась веками.","Маски вырезают из дерева хиноки, и малейший наклон головы меняет выражение лица. В 2008 году театр Но внесён в список нематериального наследия ЮНЕСКО."],"Когда актёр поднимает голову, маска «светлеет» и будто улыбается, а когда опускает, «хмурится».",["Канъами (1333–1384) и Дзэами (≈1363–1443)","Пьеса «Хагоромо» о небесном одеянии","Пьеса «Доджодзи» о страсти и змее"]],
+["kabuki","Кабуки","歌","ドン!","Грим, позы и вращающаяся сцена",["Кабуки начался около 1603 года в Киото, когда танцовщица Идзумо-но Окуни стала показывать новые зрелищные танцы. Вскоре женщинам запретили выступать, и все роли, в том числе женские, стали играть мужчины-оннагата.","Яркий грим кумадори, мощные позы ми и дорожка ханамити, по которой актёры проходят через зал, делают представление зрелищным. В XVIII веке появилась вращающаяся сцена, позволявшая менять декорации на глазах у зрителей.","Актёрские династии, например Итикава Дандзюро, передают роли и имена из поколения в поколение. В 2008 году кабуки внесён в список ЮНЕСКО, а театр Кабукидза в Гиндзе остаётся его главным домом."],"Название записывается тремя знаками: «петь», «танцевать» и «мастерство».",["Идзумо-но Окуни (≈1603)","Династия Итикава Дандзюро","«Канъдзинтё» — знаменитая пьеса о Бэнкэе"]],
+["bunraku","Бунраку","形","カタカタ","Кукольный театр Осаки",["Бунраку, кукольный театр Осаки, сложился в конце XVII века. В 1684 году певец Такэмото Гидаю открыл театр, а драматург Тикамацу Мондзаэмон писал для него трагедии о любви и долге.","Каждой куклой управляют три мастера: главный отвечает за голову и правую руку, второй за левую, третий за ноги. Говорят, что ноги осваивают десять лет, левую руку ещё десять. Рассказчик читает все роли под звуки сямисэна.","Помощников в чёрных одеждах по условию театра зрители «не видят». В 1984 году в Осаке открыли Национальный театр Бунраку, а в 2003 году искусство признано шедевром нематериального наследия ЮНЕСКО."],"Многие сюжеты бунраку позже перекочевали на сцену театра кабуки.",["Тикамацу Мондзаэмон (1653–1724)","Такэмото Гидаю (1651–1714)","«Сонэдзаки синдзю» (1703)"]],
+["sho","Каллиграфия сёдо","書","サッ","Путь кисти и туши",["Сёдо, «путь письма», пришло из Китая вместе с иероглифами. В основе занятия четыре сокровища кабинета: кисть, тушь, бумага и тушечница. Цель не просто красиво писать, а передать характер и дыхание движения.","В IX веке монах Кукай, император Сага и Татибана-но Хаянари получили славу «трёх кистей». Когда появилась кана, каллиграфия обогатилась плавными стилями, а в дзэн-монастырях рождались мощные строки и круг эндзо.","В школах Японии сёдо преподают как предмет, а на Новый год принято делать какидзомэ: первую в году надпись кистью."],"Знак «永» («вечность») часто используют для тренировки: в нём собраны основные штрихи, которые осваивают ученики.",["Кукай (774–835)","Хон'ами Коэцу (1558–1637)","Сэнгай Гибон (1750–1837) и его круги эндзо"]],
+["kintsugi","Кинцуги","金","キラッ","Красота в трещинах",["Кинцуги («золотое соединение») — способ чинить разбитую посуду лаком уруси с золотой пудрой. По легенде, он возник в XV веке, когда сёгун Асикага Ёсимаса отправил любимую чашу на ремонт в Китай и получил её со скобами.","Мастера склеивают осколки слоями лака, дают им высохнуть и присыпают швы золотом. Работа занимает недели, ведь каждый слой должен застыть. Шов не прячут, а подчёркивают.","Идея близка философии ваби-саби: красота в несовершенстве и следах времени. Трещины становятся частью истории вещи, а не её дефектом."],"Сок лака уруси может вызвать аллергию, похожую на ожог от ядовитого плюща, поэтому мастера работают осторожно.",["Ремесло связано с чайной церемонией","Лак уруси добывают из лакового дерева","Родственная техника: маки-э, золотой рисунок по лаку"]],
+["origami","Оригами и васи","紙","パタ","Бумага, которая оживает",["Слово «оригами» складывается из «ори» (складывать) и «ками» (бумага). Искусство появилось вместе с бумагой, пришедшей из Китая, и сначала служило для обрядов: бумажные обереги и обёртки в святилищах.","Самой известной фигурой стал журавль. Легенда обещает, что тому, кто сложит тысячу журавликов, сбудется желание, а связка из тысячи называется сэмбадзуру. Классический журавль делается из одного квадрата без клея и ножниц.","Рядом живёт японская бумага васи: её делают вручную из волокон коудзо, мицумата и ганпи, и она тонкая и прочная. Мастерство васи внесено в список ЮНЕСКО в 2014 году, а Акира Есидзава (1911–2005) превратил оригами в искусство."],"Васи использовали для раздвижных дверей сёдзи: бумага пропускает мягкий свет и «дышит».",["Акира Есидзава (1911–2005)","Сэмбадзуру: тысяча журавлей","Мино, Эчидзэн и Тоса — регионы знаменитой васи"]],
+["katana","Катана","刀","シャキーン","Сталь, глина и узор хамон",["Клинок катаны куют из стали тамахаганэ, которую получают в печи татара из железного песка. Мастер многократно складывает и проковывает заготовку, выбивая примеси и добиваясь прочности и гибкости.","Перед закалкой лезвие покрывают глиной: кромка остывает быстро и становится твёрдой, а спинка остаётся мягкой. Так возникают изгиб клинка и узор хамон, который ценят как картину. Полировка меча — отдельное искусство.","Знаменитые мастера, как Масамунэ в эпоху Камакура, стали легендами. В 1876 году ношение мечей запретили, но искусство ковки сохранили, и катаны ценятся как произведения искусства."],"Рукоять оплетают шнуром поверх кожи ската, а гарду цуба украшают так искусно, что коллекционеры собирают одни только цубы.",["Масамунэ (XIII–XIV века)","Тамахаганэ и печь татара","Цуба — гарда, маленькое произведение искусства"]]];
+const mg=$("mg"),aart=$("aart");
+function mk(t,x,c){const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
+function dr(k){const v=document.createElementNS("http://www.w3.org/2000/svg","svg");v.setAttribute("viewBox","0 0 200 140");v.setAttribute("aria-hidden","true");v.innerHTML=SV[k];return v}
+AR.forEach(r=>{const b=mk("button","","mp");b.type="button";b.append(dr(r[0]),mk("span",r[3],"sx"),mk("span",r[1]+": "+r[4],"cb"));b.onclick=()=>{location.hash="arts/"+r[0]};mg.appendChild(b)});
+window.ah=function(sub){const i=AR.findIndex(r=>r[0]==sub);aart.textContent="";aart.hidden=i<0;mg.classList.toggle("off",i>=0);if(i<0)return;
+const r=AR[i],h=mk("div","","mhero"),l=mk("div","","h1"),m=mk("div","","h2"),b=mk("div","","abody"),k=mk("span",r[2],"ak");k.setAttribute("aria-hidden","true");
+l.append(k,mk("h3",r[1]),mk("p",r[4]));m.appendChild(dr(r[0]));h.append(l,m);
+b.appendChild(mk("h4","История"));r[5].forEach(t=>b.appendChild(mk("p",t)));b.appendChild(mk("div","Знаете ли вы? "+r[6],"bbl"));
+b.appendChild(mk("h4","Имена и понятия"));const u=mk("ul");r[7].forEach(t=>u.appendChild(mk("li",t)));b.appendChild(u);
+const n=mk("div","","apg"),bk=mk("a","← Все искусства");bk.href="#arts";n.appendChild(bk);
+[[i-1,0],[i+1,1]].forEach(([j,nx])=>{if(AR[j]){const a=mk("a",nx?AR[j][1]+" →":"← "+AR[j][1]);a.href="#arts/"+AR[j][0];n.appendChild(a)}});
+aart.append(h,b,n)};
+ah(decodeURIComponent(location.hash.slice(1)).split("/")[1]||"")}
 const c=document.getElementById("sak"),x=c.getContext("2d");let W,H,P=[];
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
 for(let i=0;i<36;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:3+Math.random()*4,s:.4+Math.random()*.9,d:Math.random()*6.28});
